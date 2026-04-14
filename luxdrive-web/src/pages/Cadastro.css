@@ -1,0 +1,120 @@
+/* ================= CSS (Cadastro.css) ================= */
+
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+/* CARD */
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  padding: 45px 35px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+}
+
+/* TÍTULO */
+.card h2 {
+  color: #fff;
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* FORM */
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* INPUTS */
+.card input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.card input::placeholder {
+  color: #94a3b8;
+}
+
+/* EFEITO FOCO */
+.card input:focus {
+  border: 1px solid #facc15;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2);
+}
+
+/* BOTÃO */
+.card button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4);
+}
+
+/* TEXTO */
+.card p {
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* LINK */
+.card span {
+  color: #facc15;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.card span:hover {
+  color: #fde047;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeUp 0.6s ease;
+}

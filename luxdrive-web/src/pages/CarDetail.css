@@ -1,0 +1,1672 @@
+/* =========================================================
+   AVANTGARDE PREMIUM - CAR DETAIL
+   PALETA: BRANCO PURO + DOURADO ELEGANTE
+   ESTILO: MINIMALISTA, LUXUOSO, SEM CORES ESCURAS
+   ========================================================= */
+
+:root {
+  /* Cores Brancas e Off-white */
+  --color-white: #FFFFFF;
+  --color-white-soft: #FAFAFA;
+  --color-white-warm: #FDFBF7;
+  --color-white-pure: #FFFFFF;
+  --color-off-white: #F5F2EB;
+  --color-cream: #F9F6F0;
+  
+  /* Dourado Premium */
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8C84A;
+  --color-gold-dark: #B8960C;
+  --color-gold-subtle: rgba(212, 175, 55, 0.08);
+  --color-gold-medium: rgba(212, 175, 55, 0.12);
+  --color-gold-strong: rgba(212, 175, 55, 0.2);
+  
+  /* Texto - Tons suaves de cinza/claro (nada escuro) */
+  --color-text: #2C2C2C;
+  --color-text-soft: #4A4A4A;
+  --color-text-light: #7A7A7A;
+  --color-text-lighter: #AAAAAA;
+  
+  /* Bordas - Tons dourados e claros */
+  --color-border: #E8E4D9;
+  --color-border-light: #F0EDE5;
+  --color-border-gold: rgba(212, 175, 55, 0.25);
+  --color-border-gold-strong: rgba(212, 175, 55, 0.4);
+  
+  /* Sombras - Apenas douradas e suaves */
+  --shadow-sm: 0 2px 8px rgba(212, 175, 55, 0.06);
+  --shadow-md: 0 4px 16px rgba(212, 175, 55, 0.08);
+  --shadow-lg: 0 8px 32px rgba(212, 175, 55, 0.1);
+  --shadow-xl: 0 16px 48px rgba(212, 175, 55, 0.12);
+  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+  --shadow-gold-strong: 0 8px 30px rgba(212, 175, 55, 0.2);
+  
+  /* Transições */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------
+   1. BASE E LOADING - FUNDO BRANCO
+   --------------------------------------------------------- */
+.car-detail-avantgarde {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-white-warm) 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.loading-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-white-warm) 100%);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   2. CONTEÚDO PRINCIPAL
+   --------------------------------------------------------- */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Navegação do Veículo */
+.vehicle-nav {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-border-light);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--color-gold);
+  transform: translateX(-4px);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: 0;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.action-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.action-btn.active {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* ---------------------------------------------------------
+   3. GRID PRINCIPAL
+   --------------------------------------------------------- */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 3rem;
+}
+
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   4. GALERIA PREMIUM - CORRIGIDA E OTIMIZADA
+   --------------------------------------------------------- */
+.gallery-avantgarde {
+  margin-bottom: 3rem;
+}
+
+.main-image-wrapper {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: var(--color-off-white);
+  overflow: hidden;
+  cursor: zoom-in;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-border-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.main-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.main-image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.main-image-wrapper:hover .nav-arrow {
+  opacity: 1;
+}
+
+.nav-arrow:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-white);
+}
+
+.nav-arrow.prev { left: 1.5rem; }
+.nav-arrow.next { right: 1.5rem; }
+
+.image-index {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-white);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+}
+
+.image-index .separator {
+  color: var(--color-text-lighter);
+}
+
+/* Thumbnails - Garantindo que as imagens apareçam */
+.thumbnails-avantgarde {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+}
+
+.thumb-square {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border-light);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-bounce);
+}
+
+.thumb-square:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.thumb-square img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all var(--transition-fast);
+}
+
+.thumb-square.active {
+  border: 2px solid var(--color-gold);
+  box-shadow: var(--shadow-gold-strong);
+}
+
+.thumb-indicator {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-gold);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .thumbnails-avantgarde {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------
+   5. DETALHES DO VEÍCULO
+   --------------------------------------------------------- */
+.vehicle-details {
+  padding-top: 1rem;
+}
+
+.vehicle-title {
+  margin-bottom: 2.5rem;
+}
+
+.vehicle-title h1 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+}
+
+.vehicle-title h2 {
+  font-size: 2.75rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+}
+
+.vehicle-title .version {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
+/* Tabs Douradas */
+.tabs-avantgarde {
+  display: flex;
+  gap: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 2rem;
+}
+
+.tabs-avantgarde button {
+  padding: 1rem 0;
+  background: transparent;
+  border: none;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.tabs-avantgarde button:hover {
+  color: var(--color-gold);
+}
+
+.tabs-avantgarde button.active {
+  color: var(--color-gold);
+}
+
+.tabs-avantgarde button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-gold);
+}
+
+/* Specs Grid */
+.specs-grid-avantgarde {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.spec-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  transition: all var(--transition-bounce);
+}
+
+.spec-box:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+
+.spec-box svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.spec-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.spec-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.spec-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .specs-grid-avantgarde {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Detailed Specs */
+.detailed-specs-avantgarde {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-border-gold);
+  background: var(--color-white);
+}
+
+.spec-row-avantgarde {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-light);
+  background: var(--color-white);
+  transition: all var(--transition-fast);
+}
+
+.spec-row-avantgarde:hover {
+  background: var(--color-gold-subtle);
+}
+
+.spec-row-avantgarde:last-child {
+  border-bottom: none;
+}
+
+.spec-row-avantgarde span:first-child {
+  font-size: 0.875rem;
+  color: var(--color-text-soft);
+  min-width: 140px;
+  font-weight: 500;
+}
+
+.spec-row-avantgarde .spec-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-border-gold), transparent);
+  margin: 0 1rem;
+}
+
+.spec-row-avantgarde strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: right;
+  min-width: 140px;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.feature-item:hover {
+  border-color: var(--color-gold);
+  transform: translateX(4px);
+  background: var(--color-gold-subtle);
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.feature-item span {
+  font-size: 0.9375rem;
+  color: var(--color-text-soft);
+}
+
+/* Badges Dourados */
+.badges-avantgarde {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border-gold);
+  flex-wrap: wrap;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.badge-item:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+}
+
+.badge-item.gold {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.badge-item svg {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------
+   6. SIDEBAR - BRANCA COM DOURADO
+   --------------------------------------------------------- */
+.sidebar-avantgarde {
+  position: sticky;
+  top: 2rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+}
+
+.sidebar-avantgarde:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-gold-strong);
+}
+
+.price-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.price-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-text-light);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.price-value {
+  font-size: 2.25rem;
+  font-weight: 300;
+  color: var(--color-gold);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.price-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-gold), transparent);
+  margin: 1.5rem 0;
+}
+
+/* Seller Section */
+.seller-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.seller-avatar {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.seller-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.seller-info strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.seller-info span {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.seller-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-soft);
+  transition: all var(--transition-fast);
+}
+
+.contact-row:hover {
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.contact-row svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Actions - Botões Dourados */
+.actions-avantgarde {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+  border: none;
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-strong);
+  filter: brightness(1.05);
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-2px);
+  background: var(--color-gold-subtle);
+}
+
+/* Security Note */
+.security-note {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border-gold);
+}
+
+.security-note svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.security-note p {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text-light);
+}
+
+/* ---------------------------------------------------------
+   7. MODAL - BRANCO E DOURADO
+   --------------------------------------------------------- */
+.modal-avantgarde {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.modal-content-square {
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold-strong);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header-square {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2.5rem;
+  border-bottom: 1px solid var(--color-border-gold);
+  background: linear-gradient(135deg, var(--color-white), var(--color-off-white));
+}
+
+.modal-title h3 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.modal-title p {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+.close-btn-square {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.close-btn-square:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 2.5rem;
+  overflow-y: auto;
+}
+
+/* Vehicle Summary no Modal */
+.vehicle-summary-modal {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border-gold);
+  margin-bottom: 2rem;
+}
+
+.vehicle-summary-modal img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border: 1px solid var(--color-border-gold);
+}
+
+.vehicle-summary-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.vehicle-summary-info h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.vehicle-summary-info p {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+.summary-price {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-gold);
+  margin-top: 0.25rem;
+}
+
+/* Formulário */
+.form-avantgarde {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group-avantgarde {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group-avantgarde.full {
+  grid-column: 1 / -1;
+}
+
+.form-group-avantgarde label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.form-group-avantgarde input,
+.form-group-avantgarde textarea {
+  padding: 1rem;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border-gold);
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.form-group-avantgarde input:focus,
+.form-group-avantgarde textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: var(--color-white);
+  box-shadow: var(--shadow-gold);
+}
+
+.form-group-avantgarde input::placeholder,
+.form-group-avantgarde textarea::placeholder {
+  color: var(--color-text-lighter);
+}
+
+.form-group-avantgarde textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.checkbox-avantgarde {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.checkbox-avantgarde input {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-border-gold);
+  accent-color: var(--color-gold);
+  margin-top: 0.125rem;
+}
+
+.checkbox-avantgarde span {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+.submit-btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+  border: none;
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.submit-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-strong);
+}
+
+/* Success Content */
+.success-content {
+  padding: 4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.success-icon-gold {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+}
+
+.success-content h3 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.success-content p {
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-header-square,
+  .modal-body {
+    padding: 1.5rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   8. GALERIA FULLSCREEN - FUNDO CLARO
+   --------------------------------------------------------- */
+.gallery-modal-avantgarde {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 2rem;
+}
+
+.gallery-modal-avantgarde img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--color-border-gold);
+  box-shadow: var(--shadow-xl);
+}
+
+.gallery-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 56px;
+  height: 56px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-bounce);
+}
+
+.gallery-close:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: rotate(90deg);
+}
+
+.gallery-nav {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  color: var(--color-text);
+}
+
+.gallery-nav button {
+  width: 56px;
+  height: 56px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-text-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-bounce);
+}
+
+.gallery-nav button:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: scale(1.05);
+}
+
+.gallery-nav span {
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  min-width: 80px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+/* ---------------------------------------------------------
+   9. CARROSSEL DE SUGESTÕES
+   --------------------------------------------------------- */
+.car-suggestions-container {
+  margin-top: 64px;
+  padding: 48px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, transparent 100%);
+}
+
+.suggestions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+}
+
+.header-text h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px 0;
+  color: var(--color-text);
+}
+
+.header-text p {
+  font-size: 14px;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.scroll-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.scroll-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--color-text-soft);
+}
+
+.scroll-btn:hover {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.suggestions-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 8px 8px 24px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-border-gold);
+}
+
+.suggestions-carousel::-webkit-scrollbar {
+  height: 4px;
+}
+
+.suggestions-carousel::-webkit-scrollbar-track {
+  background: var(--color-border-light);
+  border-radius: 10px;
+}
+
+.suggestions-carousel::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 10px;
+}
+
+.suggestion-card {
+  min-width: 280px;
+  max-width: 280px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestion-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-strong);
+}
+
+.card-image-container {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  background: var(--color-off-white);
+}
+
+.card-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.suggestion-card:hover .card-image-container img {
+  transform: scale(1.05);
+}
+
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+}
+
+.suggestion-card:hover .card-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.card-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--color-text-soft);
+}
+
+.card-action-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-white);
+  border-color: var(--color-gold);
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.card-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.spec-item {
+  font-size: 12px;
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.spec-label {
+  color: var(--color-text-soft);
+}
+
+.spec-separator {
+  color: var(--color-text-lighter);
+}
+
+.spec-item.km {
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-text-light);
+  margin-bottom: 16px;
+}
+
+.card-footer {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.details-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-border-gold);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   10. RESPONSIVE
+   --------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 1.5rem;
+  }
+  
+  .sidebar-avantgarde {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .vehicle-title h2 {
+    font-size: 2rem;
+  }
+  
+  .specs-grid-avantgarde {
+    grid-template-columns: 1fr;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .badges-avantgarde {
+    flex-wrap: wrap;
+  }
+  
+  .thumbnails-avantgarde {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .gallery-nav button {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .gallery-close {
+    width: 44px;
+    height: 44px;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .car-suggestions-container {
+    margin-top: 40px;
+    padding: 32px 0;
+  }
+
+  .header-text h3 {
+    font-size: 20px;
+  }
+
+  .header-text p {
+    font-size: 12px;
+  }
+
+  .header-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .suggestion-card {
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .scroll-buttons {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .vehicle-title h2 {
+    font-size: 1.5rem;
+  }
+  
+  .spec-row-avantgarde {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .spec-row-avantgarde .spec-line {
+    display: none;
+  }
+  
+  .spec-row-avantgarde strong {
+    text-align: left;
+  }
+  
+  .thumbnails-avantgarde {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .vehicle-summary-modal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .vehicle-summary-modal img {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .suggestion-card {
+    min-width: 240px;
+    max-width: 240px;
+  }
+  
+  .card-price {
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------
+   11. TOUCH E ACESSIBILIDADE
+   --------------------------------------------------------- */
+@media (hover: none) {
+  .nav-arrow {
+    opacity: 0.6;
+  }
+  
+  .thumb-square:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible para acessibilidade */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* =========================================================
+   NAVEGAÇÃO SUPERIOR - CORREÇÃO GARANTIDA
+   ========================================================= */
+
+/* Garantir que o container principal tenha position relative */
+.car-detail-avantgarde {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navegação do Veículo - Versão Garantida */
+.vehicle-nav {
+  width: 100%;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-border-light);
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+/* Botão Voltar - Versão Garantida */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+  background: transparent;
+  padding: 0.5rem 0;
+  border: none;
+  cursor: pointer;
+}
+
+.back-link:hover {
+  color: var(--color-gold);
+  transform: translateX(-4px);
+}
+
+.back-link svg {
+  transition: transform var(--transition-fast);
+}
+
+.back-link:hover svg {
+  transform: translateX(-2px);
+}
+
+/* Ações da Navegação */
+.nav-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: 0;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+}
+
+.action-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.action-btn.active {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* Garantia para mobile */
+@media (max-width: 768px) {
+  .vehicle-nav {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  .back-link span {
+    font-size: 0.75rem;
+  }
+  
+  .action-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    gap: 0.75rem;
+  }
+  
+  .back-link span {
+    display: inline-block; /* Garantir que aparece */
+  }
+  
+  .action-btn {
+    width: 38px;
+    height: 38px;
+  }
+}

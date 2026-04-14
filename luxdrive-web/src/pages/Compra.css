@@ -1,0 +1,1071 @@
+/* ============================================
+   SISTEMA DE DESIGN - TICKET.IO
+   Tema: Dark Premium com acentos Neon
+   ============================================ */
+
+/* VARIÁVEIS CSS */
+:root {
+  /* Cores Principais */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-tertiary: #1a1a25;
+  --color-bg-card: #151520;
+  --color-bg-hover: #222230;
+  
+  /* Cores de Acento */
+  --color-accent-primary: #00ff88;
+  --color-accent-secondary: #00cc6a;
+  --color-accent-glow: rgba(0, 255, 136, 0.3);
+  --color-accent-gradient: linear-gradient(135deg, #00ff88 0%, #00cc6a 50%, #00ffaa 100%);
+  
+  /* Cores de Estado */
+  --color-error: #ff4757;
+  --color-error-bg: rgba(255, 71, 87, 0.1);
+  --color-success: #2ed573;
+  --color-warning: #ffa502;
+  
+  /* Cores de Texto */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0b0;
+  --color-text-muted: #6c6c7f;
+  
+  /* Cores Especiais */
+  --color-vip-bg: linear-gradient(135deg, #2d1f3d 0%, #1a1225 100%);
+  --color-vip-border: #ffd700;
+  --color-vip-text: #ffd700;
+  
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px var(--color-accent-glow);
+  --shadow-glow-sm: 0 0 15px var(--color-accent-glow);
+  
+  /* Bordas */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Transições */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   CONTAINER GERAL & LAYOUT
+   ============================================ */
+
+.compraWrapper {
+  margin-top: 80px;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--color-bg-primary);
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 204, 106, 0.03) 0%, transparent 50%);
+}
+
+.compraLayout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   COLUNA PRINCIPAL
+   ============================================ */
+
+.compraMain {
+  background: var(--color-bg-card);
+  padding: 35px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  transition: var(--transition-base);
+}
+
+.compraMain:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   TOPO & HEADER
+   ============================================ */
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.topBar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, var(--color-text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.fecharCompra {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.fecharCompra:hover {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   INFO DO EVENTO
+   ============================================ */
+
+.eventoInfo {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 35px;
+  padding: 20px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition-base);
+}
+
+.eventoInfo:hover {
+  border-color: rgba(0, 255, 136, 0.2);
+  transform: translateX(5px);
+}
+
+.eventoInfo img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-base);
+}
+
+.eventoInfo:hover img {
+  transform: scale(1.05);
+}
+
+.eventoInfo > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.eventoInfo h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.iconText {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  transition: var(--transition-fast);
+}
+
+.iconText:hover {
+  color: var(--color-accent-primary);
+  transform: translateX(3px);
+}
+
+.iconText svg {
+  color: var(--color-accent-primary);
+  transition: var(--transition-fast);
+}
+
+.iconText:hover svg {
+  transform: scale(1.2);
+}
+
+/* ============================================
+   TÍTULOS DE SEÇÃO
+   ============================================ */
+
+.compraMain h3 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compraMain h3::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  background: var(--color-accent-gradient);
+  border-radius: 2px;
+}
+
+/* ============================================
+   GRID DE INGRESSOS
+   ============================================ */
+
+.ingressoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.ticketOption {
+  position: relative;
+  background: var(--color-bg-tertiary);
+  padding: 25px 15px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-base);
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.ticketOption::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent-gradient);
+  transform: scaleX(0);
+  transition: var(--transition-base);
+}
+
+.ticketOption:hover {
+  transform: translateY(-5px);
+  background: var(--color-bg-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.ticketOption:hover::before {
+  transform: scaleX(1);
+}
+
+.ticketOption.active {
+  border-color: var(--color-accent-primary);
+  background: var(--color-bg-hover);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.ticketOption.active::before {
+  transform: scaleX(1);
+}
+
+.ticketOption h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ticketOption p {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-accent-primary);
+  transition: var(--transition-base);
+}
+
+.ticketOption:hover p {
+  transform: scale(1.1);
+}
+
+/* VIP Especial */
+.ticketOption.vip {
+  background: var(--color-vip-bg);
+  border: 2px solid transparent;
+}
+
+.ticketOption.vip h4 {
+  color: var(--color-vip-text);
+}
+
+.ticketOption.vip p {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ticketOption.vip.active {
+  border-color: var(--color-vip-border);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.ticketOption.vip::before {
+  background: linear-gradient(90deg, #ffd700, #ffed4e);
+}
+
+/* ============================================
+   CONTROLE DE QUANTIDADE
+   ============================================ */
+
+.quantidadeBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 30px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.quantidadeBox button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 300;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantidadeBox button:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  color: var(--color-accent-primary);
+  transform: scale(1.1);
+}
+
+.quantidadeBox button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.quantidadeBox button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.quantidadeBox span {
+  min-width: 50px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  padding: 0 15px;
+}
+
+/* ============================================
+   OPÇÕES DE PAGAMENTO
+   ============================================ */
+
+.paymentOptions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.paymentOptions button {
+  position: relative;
+  padding: 16px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition-base);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+}
+
+.paymentOptions button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--color-accent-glow);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.paymentOptions button:hover {
+  border-color: rgba(0, 255, 136, 0.3);
+  color: var(--color-text-primary);
+  transform: translateY(-2px);
+}
+
+.paymentOptions button:hover::before {
+  width: 150px;
+  height: 150px;
+}
+
+.paymentOptions button.active {
+  background: var(--color-accent-gradient);
+  border-color: var(--color-accent-primary);
+  color: #000;
+  font-weight: 600;
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-2px);
+}
+
+.paymentOptions button.active::before {
+  display: none;
+}
+
+/* ============================================
+   RESUMO DA COMPRA - SIDEBAR
+   ============================================ */
+
+.resumoCompra {
+  background: var(--color-bg-card);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  height: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: 100px;
+  animation: slideInRight 0.6s ease-out 0.2s both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.resumoCompra h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
+}
+
+.resumoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 15px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.resumoItem span {
+  color: var(--color-text-secondary);
+}
+
+.resumoItem b {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.resumoTotal {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(0, 255, 136, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.resumoTotal span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resumoTotal h3 {
+  font-size: 36px;
+  font-weight: 800;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+
+/* Botão de Compra no Resumo */
+.btnComprarResumo {
+  width: 100%;
+  margin-top: 25px;
+  padding: 18px 28px;
+  background: var(--color-accent-gradient);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+  transition: var(--transition-base);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+}
+
+.btnComprarResumo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btnComprarResumo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+}
+
+.btnComprarResumo:hover::before {
+  left: 100%;
+}
+
+.btnComprarResumo:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ============================================
+   MENSAGENS DE ERRO
+   ============================================ */
+
+.erro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-error);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  padding: 10px 15px;
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-error);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.erro::before {
+  content: '⚠';
+  font-size: 14px;
+}
+
+/* ============================================
+   MODAL DE PAGAMENTO
+   ============================================ */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalBox {
+  background: var(--color-bg-card);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(0, 255, 136, 0.1);
+  max-width: 450px;
+  width: 90%;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.closeModal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.closeModal:hover {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.modalBox h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--color-text-primary);
+}
+
+.modalBox p {
+  color: var(--color-text-secondary);
+  margin-bottom: 25px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* QR Code no Modal */
+.modalBox canvas {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  margin: 20px 0;
+}
+
+/* Código de Barras */
+.barcodeImg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 20px 0;
+  border-radius: var(--radius-sm);
+  filter: contrast(1.1);
+}
+
+/* Botão Confirmar Pagamento */
+.confirmarPagamento {
+  margin-top: 25px;
+  padding: 15px 35px;
+  border: none;
+  background: var(--color-accent-gradient);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-base);
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+}
+
+.confirmarPagamento:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
+}
+
+/* ============================================
+   PÁGINA DO INGRESSO FINAL
+   ============================================ */
+
+.ticketPage {
+  margin-top: 60px;
+  padding: 40px 20px;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.titleTicket {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+/* Card do Ingresso */
+.ticketCard {
+  display: flex;
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-tertiary) 100%);
+  color: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  max-width: 700px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    var(--shadow-lg),
+    0 0 40px rgba(0, 255, 136, 0.1);
+  position: relative;
+  animation: ticketFloat 3s ease-in-out infinite;
+}
+
+@keyframes ticketFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.ticketCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-accent-gradient);
+}
+
+.ticketLeft {
+  flex: 2;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ticketLeft h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.ticketInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  transition: var(--transition-fast);
+}
+
+.ticketInfo:hover {
+  color: var(--color-text-primary);
+  transform: translateX(5px);
+}
+
+.ticketInfo svg {
+  color: var(--color-accent-primary);
+}
+
+/* Divisor Perfurado */
+.ticketDivider {
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.2) 0px,
+    rgba(255, 255, 255, 0.2) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  position: relative;
+}
+
+.ticketDivider::before,
+.ticketDivider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--color-bg-primary);
+  border-radius: 50%;
+}
+
+.ticketDivider::before {
+  top: -10px;
+}
+
+.ticketDivider::after {
+  bottom: -10px;
+}
+
+.ticketRight {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  gap: 15px;
+}
+
+.ticketRight canvas {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.scanText {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Botões do Ingresso */
+.ticketButtons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.downloadBtn,
+.voltarBtn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.downloadBtn {
+  background: var(--color-accent-gradient);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+}
+
+.downloadBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+}
+
+.voltarBtn {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.voltarBtn:hover {
+  background: var(--color-bg-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .compraLayout {
+    grid-template-columns: 1fr;
+  }
+  
+  .resumoCompra {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .compraWrapper {
+    margin-top: 60px;
+    padding: 20px 15px;
+  }
+  
+  .compraMain {
+    padding: 25px;
+  }
+  
+  .ingressoGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .paymentOptions {
+    grid-template-columns: 1fr;
+  }
+  
+  .eventoInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .eventoInfo img {
+    width: 100%;
+    height: 180px;
+  }
+  
+  .ticketCard {
+    flex-direction: column;
+  }
+  
+  .ticketDivider {
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.2) 0px,
+      rgba(255, 255, 255, 0.2) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+  
+  .ticketDivider::before,
+  .ticketDivider::after {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+  }
+  
+  .ticketDivider::before {
+    left: -10px;
+    top: 50%;
+  }
+  
+  .ticketDivider::after {
+    right: -10px;
+    left: auto;
+    top: 50%;
+  }
+  
+  .ticketButtons {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 20px;
+  }
+  
+  .downloadBtn,
+  .voltarBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================
+   UTILITÁRIOS & EXTRAS
+   ============================================ */
+
+/* Efeito de loading sutil */
+.loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-primary);
+}

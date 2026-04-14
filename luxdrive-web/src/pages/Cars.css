@@ -1,0 +1,227 @@
+/* ESTRUTURA GERAL */
+.showroom-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.showroom-hero {
+  background: #fff;
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.showroom-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.showroom-main.with-sidebar {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+}
+
+/* GRID DE CARROS */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.car-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column; 
+  height: 100%; 
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* AJUSTE DA IMAGEM - PROPORÇÃO 4:3 */
+.car-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; 
+  background-color: #f0f0f0;
+  overflow: hidden;
+}
+
+.car-img-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Garante que a foto preencha sem distorcer */
+  transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-img-main {
+  transform: scale(1.05);
+}
+
+/* OVERLAY E BOTÃO */
+.car-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+
+.car-card:hover .car-overlay {
+  opacity: 1;
+}
+
+.view-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #c9a962 0%, #d4af37 100%);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.car-card:hover .view-button {
+  transform: translateY(0);
+}
+
+/* FAVORITO */
+.favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  color: #666;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+
+.favorite-btn:hover { transform: scale(1.1); }
+.favorite-btn.active { color: #ff4b4b; }
+
+/* BADGE BLINDADO */
+.blindado-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffd700;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 4px;
+  z-index: 5;
+  text-transform: uppercase;
+}
+
+/* RODAPÉ DA IMAGEM */
+.image-footer-info {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+  z-index: 3;
+}
+
+/* CONTEÚDO TEXTUAL ALINHADO */
+.car-details-content {
+  padding: 16px;
+  flex-grow: 1; /* Ocupa o espaço restante */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empurra o preço para a base */
+}
+
+.car-full-name {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.car-engine-info {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.car-stats-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.car-location-info {
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.car-price-value {
+  font-size: 24px;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+}
